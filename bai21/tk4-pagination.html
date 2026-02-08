@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>TK4 - Phân trang</title>
+<style>
+  li { list-style: none; padding: 4px; }
+  button { margin: 5px; }
+</style>
+</head>
+<body>
+<h2>Phân trang danh sách</h2>
+
+<ul id="list"></ul>
+<button onclick="prev()">Prev</button>
+<button onclick="next()">Next</button>
+
+<script>
+const items = Array.from({length: 30}, (_, i) => `Item ${i + 1}`);
+const perPage = 5;
+let page = 0;
+
+function render() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  items.slice(page * perPage, (page + 1) * perPage)
+       .forEach(i => list.innerHTML += `<li>${i}</li>`);
+}
+function next() {
+  if ((page + 1) * perPage < items.length) page++;
+  render();
+}
+function prev() {
+  if (page > 0) page--;
+  render();
+}
+render();
+</script>
+</body>
+</html>

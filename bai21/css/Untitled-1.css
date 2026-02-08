@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>K3 - Kiểm tra mật khẩu</title>
+</head>
+<body>
+
+<form id="reg-form">
+  <input type="password" id="pass1" placeholder="Mật khẩu"><br><br>
+  <input type="password" id="pass2" placeholder="Nhập lại mật khẩu"><br><br>
+  <button type="submit">Đăng ký</button>
+  <p id="error" style="color:red"></p>
+</form>
+
+<script>
+document.getElementById("reg-form").addEventListener("submit", e => {
+  const p1 = pass1.value;
+  const p2 = pass2.value;
+  if (p1 !== p2) {
+    e.preventDefault();
+    error.textContent = "Mật khẩu không khớp!";
+  }
+});
+</script>
+
+</body>
+</html>

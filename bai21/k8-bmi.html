@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>K8 - BMI</title>
+</head>
+<body>
+
+<h2>Tính BMI</h2>
+<input id="w" placeholder="Cân nặng (kg)">
+<input id="h" placeholder="Chiều cao (m)">
+<button onclick="calc()">Tính</button>
+
+<p id="result"></p>
+
+<script>
+function calc() {
+  const w = parseFloat(w.value);
+  const h = parseFloat(h.value);
+  const bmi = w / (h * h);
+
+  let type = "";
+  if (bmi < 18.5) type = "Thiếu cân";
+  else if (bmi < 25) type = "Bình thường";
+  else type = "Thừa cân";
+
+  result.textContent = `BMI: ${bmi.toFixed(2)} - ${type}`;
+}
+</script>
+
+</body>
+</html>

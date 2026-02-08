@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>TK5 - Drag & Drop</title>
+<style>
+  #box, #drop {
+    width: 150px; height: 150px;
+    border: 2px dashed #333;
+    margin: 20px;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+
+<div id="box" draggable="true">Kéo tôi</div>
+<div id="drop">Thả vào đây</div>
+
+<script>
+const box = document.getElementById("box");
+const drop = document.getElementById("drop");
+
+box.addEventListener("dragstart", e => {
+  e.dataTransfer.setData("text", "box");
+});
+
+drop.addEventListener("dragover", e => e.preventDefault());
+
+drop.addEventListener("drop", e => {
+  e.preventDefault();
+  drop.appendChild(box);
+});
+</script>
+
+</body>
+</html>
